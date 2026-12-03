@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RUOTS - Ruhuna Online Tutor System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <div class="navbar">
+    <div class="logo" onclick="goHome()"><img src="logo.png" alt="University of Ruhuna logo"> RUOTS</div>
+    <div class="nav-links" id="navLinks"></div>
+  </div>
+
+  <!-- 1. HOME PAGE -->
+  <div class="page" id="home">
+    <div class="hero">
+      <img class="hero-logo" src="logo.png" alt="University of Ruhuna logo">
+      <h1>Find the right tutor at Ruhuna</h1>
+      <p>Lecturers share their specialities. Students search, contact them on WhatsApp and rate their teaching.</p>
+      <button class="btn btn-purple" onclick="showPage('register')">Create account</button>
+      <button class="btn btn-outline" onclick="showPage('login')">Sign in</button>
+    </div>
+
+    <div class="info-row">
+      <div class="info-box"><h3>Search</h3><p>Type a subject or a tutor name and find who can help you.</p></div>
+      <div class="info-box"><h3>Contact</h3><p>Open the WhatsApp link or scan the QR code of the lecturer.</p></div>
+      <div class="info-box"><h3>Rate</h3><p>Share your experience and help other students choose.</p></div>
+    </div>
+  </div>
+
+  <!-- 2. SIGN IN PAGE -->
+  <div class="page" id="login">
+    <div class="form-card">
+      <h2>Sign in</h2>
+      <p class="small">Welcome back! Enter your details.</p>
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="you@ruhuna.ac.lk">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="Your password">
+      <p class="error" id="loginError"></p>
+      <button class="btn btn-purple full" onclick="loginUser()">Sign in</button>
+      <p class="small center">No account? <a onclick="showPage('register')">Sign up</a></p>
+    </div>
+  </div>
+
+  <!-- 3. REGISTRATION PAGE -->
+  <div class="page" id="register">
+    <div class="form-card">
+      <h2>Create your account</h2>
+      <p class="small">Join our study community.</p>
+      <label>Full name</label>
+      <input type="text" id="regName" placeholder="Your name">
+      <label>Role</label>
+      <select id="role">
+        <option value="Lecturer">Lecturer</option>
+        <option value="Student">Student</option>
+      </select>
+      <label>Registration number</label>
+      <input type="text" id="regNumber" placeholder="e.g. SC/2025/12345">
+      <label>Email</label>
+      <input type="email" id="regEmail" placeholder="you@ruh.ac.lk">
+      <label>Password</label>
+      <input type="password" id="regPassword" placeholder="At least 6 characters">
+      <label>Confirm password</label>
+      <input type="password" id="regConfirm" placeholder="Type password again">
+      <p class="error" id="regError"></p>
+      <button class="btn btn-purple full" onclick="registerUser()">Sign up</button>
+      <p class="small center">Already registered? <a onclick="showPage('login')">Sign in</a></p>
+    </div>
+  </div>
+
+  <!-- 4. MAIN APP (after login) : sidebar + 3 sections -->
+  <div class="page" id="app">
+    <div class="app-layout">
+
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <img src="logo.png" alt="logo" class="side-logo">
+        <h3>University of Ruhuna</h3>
+        <p class="side-sub">RUOTS</p>
+        <hr>
+        <a id="link-find" onclick="showSection('find')">🔍 Find Tutors</a>
+        <a id="link-rate" onclick="showSection('rate')">⭐ Rate a Tutor</a>
+        <a id="link-profile" onclick="showSection('profile')">👤 My Profile</a>
+        <a onclick="logout()">🚪 Logout</a>
+        <p class="side-motto">Learn . Grow . Excel</p>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="content">
+
+        <!-- A. FIND TUTORS -->
+        <div class="section" id="find">
+          <input type="text" id="searchBox" class="search-box" placeholder="search tutors, subjects..." onkeyup="showTutors()">
+          <div id="tutorList"></div>
+        </div>
+
+        <!-- B. RATE A TUTOR -->
+        <div class="section" id="rate">
+          <div class="form-card wide">
+            <h2>⭐ Rate Your Tutor</h2>
+            <p class="small">Share your experience and help others!</p>
+            <label>Tutor Name</label>
+            <select id="rateTutor"></select>
+
+            <label>Overall Rating</label>
+            <div class="stars" id="stars">
+              <span onclick="setStars(1)">★</span>
+              <span onclick="setStars(2)">★</span>
+              <span onclick="setStars(3)">★</span>
+              <span onclick="setStars(4)">★</span>
+              <span onclick="setStars(5)">★</span>
+            </div>
+
+            <label>Teaching Quality</label>
+            <select id="rateTeaching">
+              <option>Excellent</option>
+              <option>Very Good</option>
+              <option>Good</option>
+              <option>Average</option>
+              <option>Poor</option>
+            </select>
+
+            <label>Communication</label>
+            <select id="rateComm">
+              <option>Excellent</option>
+              <option>Very Good</option>
+              <option>Good</option>
+              <option>Average</option>
+              <option>Poor</option>
+            </select>
+
+            <label>Write Your Feedback</label>
+            <textarea id="rateFeedback" rows="4" placeholder="Write your review here"></textarea>
+
+            <p class="error" id="rateError"></p>
+            <button class="btn btn-purple full" onclick="submitRating()">Submit Rating</button>
+          </div>
+        </div>
+
+        <!-- C. MY PROFILE -->
+        <div class="section" id="profile">
+          <div class="form-card wide">
+            <h2>My Profile</h2>
+            <p class="small" id="profileInfo"></p>
+
+            <div id="lecturerForm">
+              <label>My specialities (separate with commas)</label>
+              <input type="text" id="profSpeciality" placeholder="e.g. Java, Databases, Mathematics">
+              <label>WhatsApp number</label>
+              <input type="text" id="profWhatsapp" placeholder="e.g. 0771234567">
+              <label>WhatsApp QR code (image)</label>
+              <input type="file" id="profQR" accept="image/*">
+              <img id="profQRPreview" class="qr-img" alt="">
+              <p class="error" id="profError"></p>
+              <button class="btn btn-purple full" onclick="saveProfile()">Save profile</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">RUOTS - Presented by University of Ruhuna CS students</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

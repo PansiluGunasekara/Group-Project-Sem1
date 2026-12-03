@@ -1,0 +1,405 @@
+/*  COLORS (change them here) */
+:root {
+  --bg: rgb(190, 225, 241);          /* page background (very light blue) */
+  --dark-blue: #0f1544;   /* navbar, footer, headers */
+  --card: #161d52;        /* cards and boxes */
+  --sidebar: #25137a;     /* sidebar color */
+  --purple: #8b5cf6;
+  --purple-dark: #6d28d9;
+  --purple-light: #c4b5fd;
+  --white: #ffffff;
+  --soft-text: #b8bde6;
+  --line: #343b8f;
+}
+
+/* Remove all default browser spacing & element sizes */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;  /* backup fonts */
+  background-color: var(--bg);
+  color: var(--white);
+  min-height: 100vh;
+}
+
+/* -------------------- Navigation bar ----------------------*/
+.navbar {
+  background-color: var(--dark-blue);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  border-bottom: 3px solid var(--purple);
+}
+
+.logo {
+  color: var(--white);
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo img {
+  height: 44px;
+}
+
+.nav-links a {
+  color: var(--white);
+  margin-left: 25px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--purple-light);
+}
+
+/* ---------- PAGES ---------- */
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  font-size: 15px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 8px 6px 0 0;
+  text-decoration: none;
+}
+
+.btn-purple {
+  background-color: var(--purple-dark);
+  color: var(--white);
+}
+
+.btn-purple:hover {
+  background-color: var(--purple);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--white);
+  border: 2px solid var(--white);
+}
+
+.btn-outline:hover {
+  background-color: var(--white);
+  color: var(--dark-blue);
+}
+
+.full {
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* ---------- HOME PAGE ---------- */
+.hero {
+  background-image: linear-gradient(rgba(10, 14, 42, 0.85), rgba(76, 29, 149, 0.7)), url("campus.jpg");
+  background-size: cover;
+  background-position: center;
+  color: var(--white);
+  text-align: center;
+  padding: 70px 20px 110px 20px;
+  border-bottom: 6px solid var(--purple);
+}
+
+.hero-logo {
+  height: 130px;
+}
+
+.hero h1 {
+  font-size: 50px;
+  max-width: 700px;
+  margin: 0 auto 20px auto;
+  line-height: 1.2;
+}
+
+.hero p {
+  max-width: 550px;
+  margin: 0 auto 25px auto;
+  color: #e4e6fa;
+  font-size: 20px;
+}
+
+.info-row {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 50px 20px;
+}
+
+.info-box {
+  background-color: var(--card);
+  width: 280px;
+  padding: 28px;
+  border-radius: 16px;
+  border-top: 5px solid var(--purple);
+}
+
+.info-box h3 {
+  margin-bottom: 8px;
+  color: var(--purple-light);
+}
+
+.info-box p {
+  color: var(--soft-text);
+  font-size: 14px;
+}
+
+/* ---------- LOGIN, REGISTER AND OTHER FORMS ---------- */
+.form-card {
+  background-color: var(--card);
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 35px;
+  border-radius: 16px;
+  border-top: 6px solid var(--purple);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.form-card.wide {
+  max-width: 600px;
+}
+
+.form-card h2 {
+  margin-bottom: 7px;
+}
+
+.form-card label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 5px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  background-color: var(--bg);
+  color: var(--card);
+  border: 3px solid var(--line);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--purple);
+}
+
+.small {
+  font-size: 15px;
+  color: var(--soft-text);
+}
+
+.center {
+  text-align: center;
+  margin-top: 18px;
+}
+
+.center a {
+  color: var(--purple-light);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.error {
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-top: 10px;
+  min-height: 18px;
+}
+
+/* ---------- MAIN APP (sidebar + content) ---------- */
+.app-layout {
+  display: flex;
+  min-height: 80vh;
+}
+
+.sidebar {
+  background-color: var(--sidebar);
+  width: 260px;
+  padding: 25px 20px;
+  text-align: center;
+}
+
+.side-logo {
+  height: 90px;
+}
+
+.sidebar h3 {
+  margin-top: 10px;
+}
+
+.side-sub {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.sidebar hr {
+  border: none;
+  border-top: 2px solid var(--purple-light);
+  margin: 10px 20px 20px 20px;
+}
+
+.sidebar a {
+  display: block;
+  text-align: left;
+  color: var(--white);
+  padding: 12px 15px;
+  margin-bottom: 5px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.sidebar a:hover {
+  background-color: var(--purple-dark);
+}
+
+.sidebar a.active {
+  background-color: var(--purple);
+}
+
+.side-motto {
+  margin-top: 40px;
+  font-style: italic;
+  color: var(--purple-light);
+}
+
+.content {
+  flex: 1;
+  padding: 30px;
+  color: var(--dark-blue);
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+/* search bar */
+.search-box {
+  max-width: 500px;
+  border-radius: 30px;
+  background-color: var(--white);
+  border: 2px solid var(--line);
+  padding: 13px 20px;
+  margin-bottom: 25px;
+}
+
+/* tutor cards */
+.tutor-card {
+  background-color: var(--card);
+  color: var(--white);
+  max-width: 600px;
+  padding: 22px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  border-left: 6px solid var(--purple);
+}
+
+.tutor-card h3 {
+  color: var(--purple-light);
+}
+
+.spec {
+  color: var(--soft-text);
+  margin: 6px 0;
+}
+
+.rating-text {
+  color: yellow;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.qr-box {
+  display: none;
+  margin-top: 15px;
+}
+
+.qr-img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  background-color: var(--white);
+  border-radius: 10px;
+  padding: 6px;
+}
+
+#profQRPreview {
+  display: none;
+  margin-top: 10px;
+}
+
+.no-result {
+  font-size: 18px;
+}
+
+/* stars */
+.stars span {
+  font-size: 40px;
+  color: #6b6f9c;
+  cursor: pointer;
+}
+
+.stars span.on {
+  color: yellow;
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  background-color: var(--dark-blue);
+  color: var(--soft-text);
+  text-align: center;
+  padding: 18px;
+  font-size: 13px;
+  border-top: 3px solid var(--purple);
+}
+
+/* ---------- SMALL SCREENS ---------- */
+@media (max-width: 700px) {
+  .navbar {
+    padding: 10px 10px;
+    font-size: 15px;
+  }
+  .logo {
+    font-size: 18px;
+  }
+  .hero h1 {
+    font-size: 30px;
+  }
+  .app-layout {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+  }
+  .content {
+    padding: 15px;
+  }
+}
