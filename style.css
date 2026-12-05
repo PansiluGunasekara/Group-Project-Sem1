@@ -3,7 +3,6 @@
   --bg: rgb(190, 225, 241);          /* page background (very light blue) */
   --dark-blue: #0f1544;   /* navbar, footer, headers */
   --card: #161d52;        /* cards and boxes */
-  --sidebar: #25137a;     /* sidebar color */
   --purple: #8b5cf6;
   --purple-dark: #6d28d9;
   --purple-light: #c4b5fd;
@@ -23,40 +22,45 @@ body {
   font-family: 'Poppins', Arial, sans-serif;  /* backup fonts */
   background-color: var(--bg);
   color: var(--white);
-  min-height: 100vh;
+  min-height: 100vh;  /* 100% viewport height */
 }
+
 
 /* -------------------- Navigation bar ----------------------*/
 .navbar {
   background-color: var(--dark-blue);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display: flex;   /* flexible box layout */
+  justify-content: space-between; /* Align text to right and left conners */
+  align-items: center; /* vertical align */
   padding: 10px 40px;
   border-bottom: 3px solid var(--purple);
 }
 
+/* Uni logo */
 .logo {
   color: var(--white);
   font-size: 22px;
   font-weight: 700;
-  cursor: pointer;
+  cursor: pointer; /* Change cursor point */
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
+/* image in logo class */
 .logo img {
   height: 44px;
+
 }
 
+/* anchor in nav-link class */
 .nav-links a {
   color: var(--white);
   margin-left: 25px;
   cursor: pointer;
   font-weight: 500;
 }
-
+/* hover color change */
 .nav-links a:hover {
   color: var(--purple-light);
 }
@@ -64,6 +68,7 @@ body {
 /* ---------- PAGES ---------- */
 .page {
   display: none;
+  flex: 1; /* Take all free space in screen */
 }
 
 .page.active {
@@ -72,18 +77,17 @@ body {
 
 /* ---------- BUTTONS ---------- */
 .btn {
-  display: inline-block;
   padding: 12px 28px;
   border: none;
   border-radius: 30px;
   font-size: 15px;
-  font-family: inherit;
+  font-family: inherit; /* Same as parent container */
   font-weight: 600;
   cursor: pointer;
-  margin: 8px 6px 0 0;
-  text-decoration: none;
+  margin: 8px 6px 0 0; /* top & right */
 }
 
+/*  Create acc */
 .btn-purple {
   background-color: var(--purple-dark);
   color: var(--white);
@@ -93,13 +97,14 @@ body {
   background-color: var(--purple);
 }
 
-.btn-outline {
+/* Sign in */
+.btn-outline{
   background-color: transparent;
   color: var(--white);
   border: 2px solid var(--white);
 }
 
-.btn-outline:hover {
+.btn-outline:hover{
   background-color: var(--white);
   color: var(--dark-blue);
 }
@@ -111,7 +116,8 @@ body {
 
 /* ---------- HOME PAGE ---------- */
 .hero {
-  background-image: linear-gradient(rgba(10, 14, 42, 0.85), rgba(76, 29, 149, 0.7)), url("campus.jpg");
+  /* dark blue + purple color layer on top of the campus photo */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.85), rgba(76, 29, 149, 0.7)), url("Images/campus.jpg");
   background-size: cover;
   background-position: center;
   color: var(--white);
@@ -121,9 +127,10 @@ body {
 }
 
 .hero-logo {
-  height: 130px;
+  height: 130px; /* uni logo center*/
 }
 
+/* home page introduction */
 .hero h1 {
   font-size: 50px;
   max-width: 700px;
@@ -138,11 +145,12 @@ body {
   font-size: 20px;
 }
 
+/* div containers */
 .info-row {
   display: flex;
   gap: 25px;
   justify-content: center;
-  flex-wrap: wrap;
+  flex-wrap: wrap; /* multiple lines */
   padding: 50px 20px;
 }
 
@@ -164,8 +172,8 @@ body {
   font-size: 14px;
 }
 
-/* ---------- LOGIN, REGISTER AND OTHER FORMS ---------- */
-.form-card {
+/* ---------- LOGIN AND REGISTER FORMS ---------- */
+.form-card  {
   background-color: var(--card);
   max-width: 420px;
   margin: 40px auto;
@@ -173,10 +181,6 @@ body {
   border-radius: 16px;
   border-top: 6px solid var(--purple);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-}
-
-.form-card.wide {
-  max-width: 600px;
 }
 
 .form-card h2 {
@@ -191,7 +195,7 @@ body {
   font-weight: 500;
 }
 
-input, select, textarea {
+input , select {
   width: 100%;
   padding: 11px 14px;
   background-color: var(--bg);
@@ -202,11 +206,13 @@ input, select, textarea {
   font-size: 14px;
 }
 
-input:focus, select:focus, textarea:focus {
+/* run when use input data */
+input:focus{
   outline: none;
   border-color: var(--purple);
 }
 
+/* welcome message */
 .small {
   font-size: 15px;
   color: var(--soft-text);
@@ -223,152 +229,12 @@ input:focus, select:focus, textarea:focus {
   cursor: pointer;
 }
 
+/* Error message */
 .error {
-  color: #ff6b6b;
+  color: #ff0000be;
   font-size: 13px;
   margin-top: 10px;
   min-height: 18px;
-}
-
-/* ---------- MAIN APP (sidebar + content) ---------- */
-.app-layout {
-  display: flex;
-  min-height: 80vh;
-}
-
-.sidebar {
-  background-color: var(--sidebar);
-  width: 260px;
-  padding: 25px 20px;
-  text-align: center;
-}
-
-.side-logo {
-  height: 90px;
-}
-
-.sidebar h3 {
-  margin-top: 10px;
-}
-
-.side-sub {
-  font-size: 18px;
-  margin-bottom: 10px;
-}
-
-.sidebar hr {
-  border: none;
-  border-top: 2px solid var(--purple-light);
-  margin: 10px 20px 20px 20px;
-}
-
-.sidebar a {
-  display: block;
-  text-align: left;
-  color: var(--white);
-  padding: 12px 15px;
-  margin-bottom: 5px;
-  border-radius: 10px;
-  cursor: pointer;
-  font-weight: 500;
-}
-
-.sidebar a:hover {
-  background-color: var(--purple-dark);
-}
-
-.sidebar a.active {
-  background-color: var(--purple);
-}
-
-.side-motto {
-  margin-top: 40px;
-  font-style: italic;
-  color: var(--purple-light);
-}
-
-.content {
-  flex: 1;
-  padding: 30px;
-  color: var(--dark-blue);
-}
-
-.section {
-  display: none;
-}
-
-.section.active {
-  display: block;
-}
-
-/* search bar */
-.search-box {
-  max-width: 500px;
-  border-radius: 30px;
-  background-color: var(--white);
-  border: 2px solid var(--line);
-  padding: 13px 20px;
-  margin-bottom: 25px;
-}
-
-/* tutor cards */
-.tutor-card {
-  background-color: var(--card);
-  color: var(--white);
-  max-width: 600px;
-  padding: 22px;
-  margin-bottom: 20px;
-  border-radius: 16px;
-  border-left: 6px solid var(--purple);
-}
-
-.tutor-card h3 {
-  color: var(--purple-light);
-}
-
-.spec {
-  color: var(--soft-text);
-  margin: 6px 0;
-}
-
-.rating-text {
-  color: yellow;
-  font-size: 14px;
-  margin-bottom: 8px;
-}
-
-.qr-box {
-  display: none;
-  margin-top: 15px;
-}
-
-.qr-img {
-  width: 180px;
-  height: 180px;
-  object-fit: contain;
-  background-color: var(--white);
-  border-radius: 10px;
-  padding: 6px;
-}
-
-#profQRPreview {
-  display: none;
-  margin-top: 10px;
-}
-
-.no-result {
-  font-size: 18px;
-}
-
-/* stars */
-.stars span {
-  font-size: 40px;
-  color: #6b6f9c;
-  cursor: pointer;
-}
-
-.stars span.on {
-  color: yellow;
 }
 
 /* ---------- FOOTER ---------- */
@@ -382,7 +248,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 /* ---------- SMALL SCREENS ---------- */
-@media (max-width: 700px) {
+@media (max-width: 600px) {
   .navbar {
     padding: 10px 10px;
     font-size: 15px;
@@ -392,14 +258,5 @@ input:focus, select:focus, textarea:focus {
   }
   .hero h1 {
     font-size: 30px;
-  }
-  .app-layout {
-    flex-direction: column;
-  }
-  .sidebar {
-    width: 100%;
-  }
-  .content {
-    padding: 15px;
   }
 }
