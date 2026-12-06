@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUOTS - Find Tutors</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;   
+        }
+
+        body {
+            font-family: Arial;
+            background-color: white;
+            color:#102b59;
+        }
+
+        /* TOP NAVIGATION Bar */
+
+        .navbar {
+            background-color: #102b59;
+            color: white;
+            padding: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items:center;
+            
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .logo h2 {
+            font-size: 35px;
+            letter-spacing: 4px;
+        }
+
+       
+
+        /* MAIN CONTENT */
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 30px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            color: #102b59;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        /* SEARCH SECTION */
+
+        .search-section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(16, 43, 89, 0.07);
+            margin-bottom: 30px;
+        }
+
+        .search-section h3 {
+            margin-bottom: 15px;
+            color: #102b59;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .search-box {
+            flex: 1;
+            padding: 14px 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-btn {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        .Tutors{
+            margin-bottom:10px;
+            
+        }
+
+
+        /* TUTOR CARDS */
+
+        .tutor-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .tutor-card {
+            background-color: #EAF2FB;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 3px 12px rgba(16, 43, 89, 0.06);
+            transition: 0.3s;
+        }
+
+        .tutor-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(16, 43, 89, 0.12);
+        }
+
+        .tutor-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .avatar {
+            width: 58px;
+            height: 58px;
+            background-color: #dbeafe;
+            color: #1d4ed8;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .tutor-info h3 {
+            font-size: 19px;
+            color: #102b59;
+            margin-bottom: 5px;
+        }
+
+        .tutor-info p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .rating {
+            color: #d69e00;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .no-rating {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .subjects {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .subject-tag {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-btn {
+            background-color: white;
+            color: #2563eb;
+            border: 1px solid #2563eb;
+            padding: 10px 15px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .profile-btn:hover {
+            background-color:#102b59;   
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            padding: 11px 16px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 60px;
+            background-color: #102b59;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-size: 16px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 750px) {
+
+            .navbar {
+                padding: 15px 4%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .tutor-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-row {
+                flex-direction: column;
+            }
+
+            .search-btn {
+                width: 100%;
+            }
+
+            .filter-row {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .container {
+                width: 90%;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .logo h2 {
+                font-size: 20px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .card-footer {
+                flex-wrap: wrap;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <img src ="Images/logo.png" class ="logo-img">
+            <h2>RUOTS</h2>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <section class="page-heading">
+            <h1>Find Your Tutor</h1>
+            <p>Connect with experienced tutors and improve your knowledge.</p>
+        </section>
+
+
+        <!-- SEARCH BAR -->
+
+        <section class="search-section">
+
+            <h3>Search for Tutors</h3>
+
+            <div class="search-row">
+
+                <input
+                    type="text"
+                    class="search-box"
+                    placeholder="Search tutors, subjects..."
+                >
+
+                <button class="search-btn">Search</button>
+
+            </div>
+
+        </section>
+
+
+        <!-- TUTOR LIST -->
+
+        <section>
+
+            <div>
+
+                <h2 class="Tutors">Available Tutors</h2>
+
+            </div>
+
+
+            <div class="tutor-details">
+
+
+                <!-- TUTOR 1 -->
+
+                <div class="tutor-card">
+
+                    <div class="tutor-header">
+
+                        <div class="avatar">KP</div>
+
+                        <div class="tutor-info">
+                            <h3>Kasun Perera</h3>
+                            <p>University of Ruhuna</p>
+                        </div>
+
+                    </div>
+
+                    <div class="rating">
+                        ★ 5.0 (1 rating)
+                    </div>
+
+                    <div class="subjects">
+                        <span class="subject-tag">Java</span>
+                        <span class="subject-tag">Databases</span>
+                        <span class="subject-tag">Web Development</span>
+                    </div>
+
+                    <div class="card-footer">
+                        <a href="#" class="profile-btn">View Profile</a>
+                        <a href="#" class="whatsapp-btn">Chat on WhatsApp</a>
+                    </div>
+
+                </div>
+
+
+                <!-- TUTOR 2 -->
+
+                <div class="tutor-card">
+
+                    <div class="tutor-header">
+
+                        <div class="avatar">NS</div>
+
+                        <div class="tutor-info">
+                            <h3>Nimali Silva</h3>
+                            <p>University of Ruhuna</p>
+                        </div>
+
+                    </div>
+
+                    <div class="no-rating">
+                        No ratings yet
+                    </div>
+
+                    <div class="subjects">
+                        <span class="subject-tag">Mathematics</span>
+                        <span class="subject-tag">Statistics</span>
+                    </div>
+
+                    <div class="card-footer">
+                        <a href="#" class="profile-btn">View Profile</a>
+                        <a href="#" class="whatsapp-btn">Chat on WhatsApp</a>
+                    </div>
+
+                </div>
+
+
+                <!-- TUTOR 3 -->
+
+                <div class="tutor-card">
+
+                    <div class="tutor-header">
+
+                        <div class="avatar">PG</div>
+
+                        <div class="tutor-info">
+                            <h3>Pansilu</h3>
+                            <p>University of Ruhuna</p>
+                        </div>
+
+                    </div>
+
+                    <div class="no-rating">
+                        No ratings yet
+                    </div>
+
+                    <div class="subjects">
+                        <span class="subject-tag">Computer Science</span>
+                    </div>
+
+                    <div class="card-footer">
+                        <a href="#" class="profile-btn">View Profile</a>
+                        <a href="#" class="whatsapp-btn">Chat on WhatsApp</a>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>RUOTS - Ruhuna Online Tutoring System</p>
+        <p>University of Ruhuna | Learn . Grow . Excel</p>
+    </footer>
+
+</body>
+</html>
