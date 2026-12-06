@@ -23,6 +23,8 @@ body {
   background-color: var(--bg);
   color: var(--white);
   min-height: 100vh;  /* 100% viewport height */
+  display: flex;
+  flex-direction: column;  /* navbar, page, footer one under another */
 }
 
 
@@ -180,7 +182,6 @@ body {
   padding: 35px;
   border-radius: 16px;
   border-top: 6px solid var(--purple);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .form-card h2 {
