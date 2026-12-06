@@ -593,7 +593,7 @@ main {
     color: #1747b7;
 }
 
-.ai {
+.st {
     background-color: #eee5ff;
     color: #5420b9;
 }
@@ -861,7 +861,7 @@ main {
     background:
         linear-gradient(100deg, rgba(48,17,155,0.96),
         rgba(18,73,201,0.85)),
-        url("campus.png") center/cover;
+        url("Images/campus.jpg") center/cover;
     overflow: hidden;
 }
 
