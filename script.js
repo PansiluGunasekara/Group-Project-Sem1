@@ -78,12 +78,13 @@ function loginUser() {
     if (users[i].email === email && users[i].password === password) {
       localStorage.setItem("loggedUser", users[i].name);
       error.innerText = "";
-      openDashboard();
+      window.location.href ="schedule.html";
       return;
     }
   }
   error.innerText = "Wrong email or password.";
 }
+
 
 // ---------- WHEN THE PAGE OPENS ----------
 showPage("home");
