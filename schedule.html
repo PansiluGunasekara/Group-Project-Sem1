@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RUOTS</title>
+
+    <link rel="stylesheet" href="schedule.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css?family=Allura"
+    rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside id="sidebar">
+
+        <div class="web_logo">
+            <img id="logo_img" src="Images/ruhuna_image.png">
+
+            <h2>University of Ruhuna</h2>
+            <p>RUOTS</p>
+
+            <hr id="hr1">
+        </div>
+
+        <nav class="nav">
+
+            <a href="schedule.html" class="active">
+                <i class="fa-solid fa-calendar-days"></i>
+                Schedule
+            </a>
+
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="tutors.html">
+                <i class="fa-solid fa-users"></i>
+                Find Tutors
+            </a>
+
+            <a href="bookings.html">
+                <i class="fa-solid fa-bookmark"></i>
+                My Bookings
+            </a>
+
+            <a href="messages.html">
+                <i class="fa-solid fa-comment-dots"></i>
+                Messages
+                <span class="message-count">3</span>
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+                Profile
+            </a>
+
+            <a href="setting.html">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="footer">
+
+            <div class="lotus-decoration">
+                <img src="Images/lotus.png">
+            </div>
+
+            <span>Learn . Grow . Excel</span>
+
+            <small>University of Ruhuna</small>
+
+        </div>
+
+        <div class="dec_img">
+            <img src="Images/campus.png">
+        </div>
+
+    </aside>
+
+    <!-- ================= MAIN SECTION ================= -->
+
+    <main>
+
+        <!-- ============= Header of the Main Section ============= -->
+
+        <header class="up_nav">
+
+            <form class="search-form">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="search" placeholder="Search tutors, subjects..." class="search-input">
+
+            </form>
+
+            <div class="up_nav_right">
+
+                <div class="notification">
+
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </div>
+
+                <div class="profile">
+
+                    <span class="profile_name">
+                        Sasini Pabodha
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- ================= Welcome section of Main Section ================= -->
+
+        <section class="welcome_section">
+
+            <div class="welcome_schedule">
+
+                <p class="wel">Welcome to</p>
+
+                <h1 class="uor_name">
+                    University of Ruhuna
+                </h1>
+
+                <h2 class="web_name">
+                    Online Tutoring System
+                </h2>
+
+                <p class="dep">
+                    Book a session, learn better, achieve more!
+                </p>
+
+                <hr>
+
+            </div>
+
+            <img src="Images/Modern University Building Banner.png" alt="University Building">
+
+        </section>
+
+        <!-- ================= Details about Session of Main Section ================= -->
+
+        <section class="session">
+
+            <div class="session-card upcoming-stat">
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                <div class="session-info">
+
+                    <h4>Upcoming Sessions</h4>
+
+                    <h3>1</h3>
+
+                </div>
+
+                <a href="bookings.html">View Details
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="session-card completed-stat">
+
+                <i class="fa-solid fa-check"></i>
+
+                <div class="session-info">
+
+                    <h4>Completed Sessions</h4>
+
+                    <h3>12</h3>
+
+                </div>
+
+                <a href="history.html">View History
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="session-card pending-stat">
+
+                <i class="fa-solid fa-hourglass-half"></i>
+
+                <div class="session-info">
+
+                    <h4>Pending Requests</h4>
+
+                    <h3>2</h3>
+
+                </div>
+
+                <a href="requests.html">View Requests
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- ================= Main Section of the schedule page ================= -->
+
+        <div class="dashboard-grid">
+
+
+            <!-- Left Column -->
+
+            <div class="left-column">
+
+                <!-- Schedule Table -->
+
+                <section class="timetable">
+
+                    <div class="table_head">
+
+                        <div class="head_left">
+
+                            <i class="fa-solid fa-calendar-days"></i>
+
+                            <h2>My Schedule</h2>
+
+                        </div>
+
+
+                        <div class="head_right">
+
+                            <button class="active-view">Month</button>
+
+                            <button>Week</button>
+
+                            <button>Day</button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Table nav -->
+
+                    <div class="topic">
+
+                        <button class="calendar-arrow">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+
+                        <div class="month-title">
+
+                            <i class="fa-solid fa-calendar-days"></i>
+
+                            <h2>November 2026</h2>
+
+                        </div>
+
+                        <button class="calendar-arrow">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                    </div>
+
+
+                    <!-- Calendar table -->
+
+                    <div class="table">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Sun</th>
+                                    <th>Mon</th>
+                                    <th>Tue</th>
+                                    <th>Wed</th>
+                                    <th>Thu</th>
+                                    <th>Fri</th>
+                                    <th>Sat</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                <tr>
+                                    <td>1</td>
+                                    <td>2</td>
+                                    <td>3</td>
+                                    <td>4</td>
+                                    <td>5</td>
+                                    <td>6</td>
+                                    <td>7</td>
+                                </tr>
+
+                                <tr>
+                                    <td>8</td>
+                                    <td>9</td>
+                                    <td>10</td>
+                                    <td>
+                                        <span class="selected">11</span>
+                                        <span class="event math">
+                                            ● Differential Equation
+                                        </span>
+                                    </td>
+                                    <td>12</td>
+                                    <td>13</td>
+                                    <td>14</td>
+                                </tr>
+
+                                <tr>
+                                    <td>15</td>
+                                    <td>16</td>
+                                    <td>17</td>
+                                    <td>
+                                        18
+                                        <span class="event cs">
+                                            ● Computer System
+                                        </span>
+                                    </td>
+                                    <td>19</td>
+                                    <td>20</td>
+                                    <td>21</td>
+                                </tr>
+
+                                <tr>
+                                    <td>22</td>
+                                    <td>23</td>
+                                    <td>24</td>
+                                    <td>25</td>
+                                    <td>26</td>
+                                    <td>
+                                        27
+                                        <span class="event ai">
+                                            ● Statistics
+                                        </span>
+                                    </td>
+                                    <td>28</td>
+                                </tr>
+
+                                <tr>
+                                    <td>29</td>
+                                    <td>30</td>
+                                    <td class="muted">1</td>
+                                    <td class="muted">2</td>
+                                    <td class="muted">3</td>
+                                    <td class="muted">4</td>
+                                    <td class="muted">5</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <!-- Bottom of the Schedule Page -->
+
+                <section class="explore-banner">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    <div class="explore-text">
+
+                        <p>Get expert guidance from</p>
+                        <p>experienced lecturers and senior students.</p>
+
+                    </div>
+
+                    <a href="tutors.html">
+                        Explore Tutors
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </section>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+
+            <div class="right-column">
+
+
+                <!-- UPCOMING SESSION -->
+
+                <section class="up_session">
+
+                    <div class="up_session_head">
+
+                        <div class="headOfUpLeft">
+
+                            <i class="fa-regular fa-clock"></i>
+
+                            <h3>Upcoming Session</h3>
+
+                        </div>
+
+                        <a href="bookings.html">
+                            View All
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+
+                    <div class="up_session_body">
+
+                        <div class="session-date">
+
+                            <span>NOV</span>
+
+                            <h2>27</h2>
+
+                            <span>Thu</span>
+
+                        </div>
+
+
+                        <div class="session-details">
+
+                            <h3>AI Discussion Session</h3>
+
+                            <p>
+                                <i class="fa-solid fa-user"></i>
+                                Dr. Nimesha Perera
+                            </p>
+
+                            <p>
+                                <i class="fa-regular fa-clock"></i>
+                                7:00 PM - 8:00 PM
+                            </p>
+
+                            <p>
+                                <i class="fa-solid fa-video"></i>
+                                Join Link (TBA)
+                            </p>
+
+                        </div>
+
+
+                        <span class="status">
+                            <i class="fa-solid fa-circle"></i>
+                            Confirmed
+                        </span>
+
+                        <i class="fa-solid fa-graduation-cap graduation-icon"></i>
+
+                    </div>
+
+                </section>
+
+                <!-- Section of booking -->
+
+                <section class="booking-card">
+
+                    <div class="booking-head">
+
+                        <i class="fa-solid fa-bolt"></i>
+
+                        <h3>Book a Session</h3>
+
+                    </div>
+
+
+                    <form class="booking-form">
+
+                        <div class="form-group">
+
+                            <label for="subject">Select Subject</label>
+
+                            <div class="select-wrapper">
+
+                                <i class="fa-solid fa-graduation-cap"></i>
+
+                                <select id="subject" required>
+
+                                    <option value="" disabled selected>
+                                        Choose Subject
+                                    </option>
+
+                                    <option>C Programming</option>
+                                    <option>Computer Science</option>
+                                    <option>Differential Equation</option>
+                                    <option>Statistics</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="tutor">Select Tutor</label>
+
+                            <div class="select-wrapper">
+
+                                <i class="fa-regular fa-user"></i>
+
+                                <select id="tutor" required>
+
+                                    <option value="" disabled selected>
+                                        Choose Tutor
+                                    </option>
+
+                                    <option>Dr. Nimesha Gamage</option>
+                                    <option>Mr. Kasundi Silva</option>
+                                    <option>Ms. Amaya Fernando</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="date">Select Date</label>
+
+                            <div class="select-wrapper">
+
+                                <i class="fa-regular fa-calendar"></i>
+
+                                <input type="date" id="date" required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="time">Select Time</label>
+
+                            <div class="select-wrapper">
+
+                                <i class="fa-regular fa-clock"></i>
+
+                                <select id="time" required>
+
+                                    <option value="" disabled selected>
+                                        Choose Time
+                                    </option>
+
+                                    <option>8:00 AM - 9:00 AM</option>
+                                    <option>10:00 AM - 11:00 AM</option>
+                                    <option>1:00 PM - 2:00 PM</option>
+                                    <option>3:00 PM - 4:00 PM</option>
+                                    <option>7:00 PM - 8:00 PM</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <button type="submit" class="find-slots">
+
+                            <i class="fa-solid fa-paper-plane"></i>
+
+                            Find Available Slots
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
+
+
+
+
+
