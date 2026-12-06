@@ -28,8 +28,13 @@ function registerUser() {
   var confirm = document.getElementById("regConfirm").value;
   var error = document.getElementById("regError");
 
-  if (name === "" || number === "" || specialty==="" || email === "" || password === "") {
+  if (name === "" || number === "" || email === "" || password === "") {
     error.innerText = "Please fill in all the fields.";
+    return;
+  }
+  // only lecturers must write their specialties
+  if (role === "Lecturer" && specialty === "") {
+    error.innerText = "Lecturers must enter their specialties.";
     return;
   }
   if (email.indexOf("@") === -1) {
@@ -81,7 +86,7 @@ function loginUser() {
   for (var i = 0; i < users.length; i++) {
     if (users[i].email === email && users[i].password === password) {
       localStorage.setItem("loggedUser", users[i].email);  // remember who is signed in
-      window.location.href = "schedule.html";
+      window.location.href = "dashboard.html";
       return;
     }
   }

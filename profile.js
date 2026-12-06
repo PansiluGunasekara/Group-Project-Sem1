@@ -31,7 +31,7 @@ function showProfile() {
   // edit form
   document.getElementById("editName").value = user.name;
   document.getElementById("editRole").value = user.role;
-  document.getElementById("editSpeciality").value = user.specialty;
+  document.getElementById("editSpeciality").value = user.specialty || "";
   document.getElementById("editNumber").value = user.number;
   document.getElementById("editEmail").value = user.email;
   document.getElementById("editAbout").value = user.about || "";
@@ -52,6 +52,11 @@ function saveProfile() {
 
   if (name === "" || number === "") {
     error.innerText = "Name and registration number cannot be empty.";
+    return;
+  }
+
+  if (role === "Lecturer" && specialty === "") {
+    error.innerText = "Lecturers must enter their specialties.";
     return;
   }
 
