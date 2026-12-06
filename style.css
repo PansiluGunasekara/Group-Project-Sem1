@@ -250,14 +250,184 @@ input:focus{
 
 
 /* rating*/
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
 
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        'Segoe UI', sans-serif;
+    background-color: transparent;
+}
+
+/* =========================================SIDEBAR========================================= */
+
+#sidebar {
+    width: 17%;
+    height: 100vh;
+    background: linear-gradient(180deg,
+            #261567,
+            #151E79);
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 8px;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.web_logo {
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    min-height: 170px;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+#logo_img {
+    width: 70px;
+    height: 93px;
+    object-fit: contain;
+}
+
+.web_logo h2 {
+    padding-top: 10px;
+    color: white;
+    font-size: 19px;
+}
+
+.web_logo p {
+    padding-top: 5px;
+    font-size: 15px;
+    color: white;
+}
+
+#hr1 {
+    width: 85%;
+    margin-top: 20px;
+    border: none;
+    border-top: 2px solid white;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.nav a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 17px;
+    padding: 12px 15px;
+    color: white;
+    width: 95%;
+    text-decoration: none;
+    font-size: 15px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.nav a i {
+    width: 25px;
+    text-align: center;
+    font-size: 20px;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: linear-gradient(100deg, #7839ec, #5120cc);
+    transform: translateX(3px);
+}
+
+.message-count {
+    margin-left: auto;
+    background-color: #8c37f5;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.footer {
+    margin-top: auto;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 3;
+    flex-shrink: 0;
+}
+
+.lotus-decoration img {
+    width: 90px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.footer span {
+    display: block;
+    font-size: 25px;
+    font-family: 'Allura', cursive;
+    color: white;
+}
+
+.footer small {
+    display: block;
+    padding-top: 5px;
+    color: white;
+    font-size: 11px;
+}
+
+.dec_img {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.dec_img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.55;
+}
+ 
+/*=======================================Side bar media css===================================*/
+
+
+
+/*=============== form =============*/
 .container {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    margin-left: 17%;
+    padding: 20px;
 }
+
 
 .ratting_container {
     width: 100%;
     max-width: 32rem;
+
     padding: 1rem;
     color: #261567;
     background-color: #ffffff;
@@ -418,6 +588,19 @@ hr {
     padding: 10px;
 }
 
+.anonymous_box {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.anonymous_box input {
+    width: 1rem;
+    height: 1rem;
+}
+
+
 .submit {
     padding: 0.3rem;
     margin-top: 1rem;
@@ -438,40 +621,265 @@ hr {
 
 }
 
-.anonymous_box {
+/* 2 box contact and rate*/
+.page_layout {
     display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+
+/*contact information*/
+.contact_section {
+    width: 100%;
+    max-width: 32rem;
+    height: 43.3rem;
+    padding: 1rem;
+    color: #261567;
+    background-color: #ffffff;
+    margin: 1.2rem auto;
+    border-radius: 1.3rem;
+    border: 0.125rem solid #261567;
+
+}
+
+
+.contact_header {
+    background: linear-gradient(135deg, #261567, #5120cc, #7839ec);
+    color: white;
+    padding: 1rem 6rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    display: flex;
+
+}
+
+.contact_header h1{
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+.contact_header p {
+    color: white;
+}
+
+.contact_header span {
+    font-size: 2rem;
+    display: block;
+    margin-top: 10px;
+}
+
+
+.contact_information {
+    background-color: #F7F5FF;
+    border: 2px solid #e2d9ff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+
+.information_header {
+    margin-bottom: 1rem;
+
+}
+
+.information {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+.info_item {
+    display: flex;
+    gap: 0.6rem;
     align-items: center;
-    gap: 5px;
-}
-
-.anonymous_box input[type="checkbox"] {
-    width: auto;
-    flex-shrink: 0;
+    background-color: #ffffff;
+    border-radius: 0.3rem;
+    border: 1px solid #e2d9ff;
 }
 
 
-@media screen and (max-width: 800px) {
+.info_item span {
+    background-color: #261567;
+    font-size: 1.5rem;
+    border-radius: 0.5rem;
+}
+
+
+
+.contact_footer {
+
+    margin-top: 1rem;
+    font-weight: bold;
+    background-image: url("campus.png");
+    height: 8rem;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #ffffff;
+    padding: 1rem;
+    border-radius: 1rem;
+}
+
+.social_links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.4rem;
+
+
+}
+
+
+.social_links a {
+    padding: 0.2rem;
+    background-color: white;
+    color: #261567;
+    border-radius: 1rem;
+
+}
+
+.social_links a:hover {
+    background-color: black;
+    color: white;
+
+}
+
+
+/* Tablet Devices */
+
+@media screen and (max-width: 1100px) {
+
+    .page_layout {
+        gap: 2rem;
+    }
 
     .ratting_container {
         width: 100%;
+        max-width: 28rem;
     }
 
-    .tutor,
-    .review_box,
-    .submit input {
+    .contact_section {
         width: 100%;
+        max-width: 28rem;
+    }
+
+    .contact_header {
+        padding: 1.5rem 1rem;
     }
 
     .quality_communucation {
-        flex-direction: column;
-        gap: 10px;
+        gap: 0.5rem;
     }
 
     .ratting_items select {
         width: 100%;
     }
 
+}
 
+
+
+
+
+/* Mobile Devices */
+
+@media screen and (max-width: 768px) {
+
+    #sidebar {
+        width: 70px;
+        padding: 15px 5px;
+    }
+
+    .web_logo {
+        min-height: 100px;
+    }
+
+    #logo_img {
+        width: 45px;
+        height: 60px;
+    }
+
+    .web_logo h2,
+    .web_logo p,
+    .footer {
+        display: none;
+    }
+
+    .nav {
+        gap: 12px;
+    }
+
+    .nav a {
+        justify-content: center;
+        padding: 12px 5px;
+        width: 100%;
+    }
+
+    .nav a i {
+        font-size: 19px;
+    }
+
+    .message-count {
+        display: none;
+    }
+
+    .container {
+        margin-left: 70px;
+        padding: 10px;
+    }
+
+    .page_layout {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .ratting_container,
+    .contact_section {
+        width: 100%;
+        max-width: 100%;
+        margin: 0.5rem 0;
+    }
+
+    .contact_section {
+        height: auto;
+    }
+
+    .quality_communucation {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .ratting_items select {
+        width: 100%;
+    }
+
+    .contact_header {
+        padding: 1.5rem 1rem;
+    }
+
+    .contact_information {
+        padding: 12px;
+    }
+
+    .contact_footer {
+        height: auto;
+        padding: 1.5rem;
+    }
+
+    .social_links {
+        flex-wrap: wrap;
+        gap: 0.7rem;
+    }
+
+}
+
+
+
+
+@media screen and (max-width: 800px) {
+
+  
     #sidebar {
         width: 75px;
         padding: 15px 5px;
