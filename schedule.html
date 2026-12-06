@@ -3,26 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>RUOTS</title>
+    <title>RUOTS | Schedule</title>
 
     <link rel="stylesheet" href="schedule.css">
-
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
-
-    <link href="https://fonts.googleapis.com/css?family=Allura"
-    rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Allura" rel="stylesheet">
 </head>
-
 <body>
 
     <!-- ================= SIDEBAR ================= -->
-
     <aside id="sidebar">
 
         <div class="web_logo">
-            <img id="logo_img" src="Images/ruhuna_image.png">
+            <img id="logo_img" src="Images/ruhuna_image.png" alt="University of Ruhuna logo">
 
             <h2>University of Ruhuna</h2>
             <p>RUOTS</p>
@@ -32,14 +25,14 @@
 
         <nav class="nav">
 
-            <a href="schedule.html" class="active">
-                <i class="fa-solid fa-calendar-days"></i>
-                Schedule
-            </a>
-
             <a href="dashboard.html">
                 <i class="fa-solid fa-house"></i>
                 Dashboard
+            </a>
+
+            <a href="schedule.html" class="active">
+                <i class="fa-solid fa-calendar-days"></i>
+                Schedule
             </a>
 
             <a href="tutors.html">
@@ -47,15 +40,9 @@
                 Find Tutors
             </a>
 
-            <a href="bookings.html">
-                <i class="fa-solid fa-bookmark"></i>
-                My Bookings
-            </a>
-
-            <a href="messages.html">
-                <i class="fa-solid fa-comment-dots"></i>
-                Messages
-                <span class="message-count">3</span>
+            <a href="rating.html">
+                <i class="fa-solid fa-star"></i>
+                Rate Tutor
             </a>
 
             <a href="profile.html">
@@ -63,17 +50,12 @@
                 Profile
             </a>
 
-            <a href="setting.html">
-                <i class="fa-solid fa-gear"></i>
-                Settings
-            </a>
-
         </nav>
 
         <div class="footer">
 
             <div class="lotus-decoration">
-                <img src="Images/lotus.png">
+                <img src="Images/lotus.png" alt="Lotus">
             </div>
 
             <span>Learn . Grow . Excel</span>
@@ -83,48 +65,13 @@
         </div>
 
         <div class="dec_img">
-            <img src="Images/campus.png">
+            <img src="Images/campus.png" alt="University Campus">
         </div>
 
     </aside>
 
     <!-- ================= MAIN SECTION ================= -->
-
     <main>
-
-        <!-- ============= Header of the Main Section ============= -->
-
-        <header class="up_nav">
-
-            <form class="search-form">
-
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-                <input type="search" placeholder="Search tutors, subjects..." class="search-input">
-
-            </form>
-
-            <div class="up_nav_right">
-
-                <div class="notification">
-
-                    <i class="fa-solid fa-bell"></i>
-                    <span class="notification-dot"></span>
-                </div>
-
-                <div class="profile">
-
-                    <span class="profile_name">
-                        Sasini Pabodha
-                    </span>
-
-                </div>
-
-            </div>
-
-        </header>
-
-        <!-- ================= Welcome section of Main Section ================= -->
 
         <section class="welcome_section">
 
@@ -148,7 +95,7 @@
 
             </div>
 
-            <img src="Images/Modern University Building Banner.png" alt="University Building">
+            <img src="Images/Modern_University_Building_Banner.png" alt="University Building">
 
         </section>
 
@@ -168,9 +115,7 @@
 
                 </div>
 
-                <a href="bookings.html">View Details
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
+                
 
             </div>
 
@@ -187,9 +132,7 @@
 
                 </div>
 
-                <a href="history.html">View History
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
+                
 
             </div>
 
@@ -206,9 +149,7 @@
 
                 </div>
 
-                <a href="requests.html">View Requests
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
+                
 
             </div>
 
@@ -411,10 +352,7 @@
 
                         </div>
 
-                        <a href="bookings.html">
-                            View All
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </a>
+                        
 
                     </div>
 
@@ -427,18 +365,18 @@
 
                             <h2>27</h2>
 
-                            <span>Thu</span>
+                            <span>Fri</span>
 
                         </div>
 
 
                         <div class="session-details">
 
-                            <h3>AI Discussion Session</h3>
+                            <h3>Statistics Discussion Session</h3>
 
                             <p>
                                 <i class="fa-solid fa-user"></i>
-                                Dr. Nimesha Perera
+                                Dr. Nimesha Gamage
                             </p>
 
                             <p>
@@ -478,7 +416,7 @@
                     </div>
 
 
-                    <form class="booking-form">
+                    <form class="booking-form" onsubmit="return bookSession()">
 
                         <div class="form-group">
 
@@ -591,12 +529,10 @@
 
         </div>
 
+    
     </main>
-    <script src="script.js"></script>
+
+    <script src="common.js"></script>
+    <script src="schedule.js"></script>
 </body>
 </html>
-
-
-
-
-
