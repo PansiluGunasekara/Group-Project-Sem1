@@ -31,6 +31,7 @@ function showProfile() {
   // edit form
   document.getElementById("editName").value = user.name;
   document.getElementById("editRole").value = user.role;
+  document.getElementById("editSpeciality").value = user.specialty;
   document.getElementById("editNumber").value = user.number;
   document.getElementById("editEmail").value = user.email;
   document.getElementById("editAbout").value = user.about || "";
@@ -41,6 +42,7 @@ function saveProfile() {
   var name = document.getElementById("editName").value.trim();
   var role = document.getElementById("editRole").value;
   var number = document.getElementById("editNumber").value.trim();
+  var specialty = document.getElementById("editSpeciality").value.trim();
   var about = document.getElementById("editAbout").value.trim();
   var error = document.getElementById("errorMsg");
   var success = document.getElementById("successMsg");
@@ -56,6 +58,7 @@ function saveProfile() {
   users[userIndex].name = name;
   users[userIndex].role = role;
   users[userIndex].number = number;
+  users[userIndex].specialty = specialty;
   users[userIndex].about = about;
   localStorage.setItem("users", JSON.stringify(users));
 
