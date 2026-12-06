@@ -3,18 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ruhuna API</title>
+  <title>RUOTS</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- NAVIGATION BAR -->
   <div class="navbar">
-    <div class="logo" onclick="goHome()"><img src="Images/logo.png" alt="University of Ruhuna logo"> RUOTS</div>
-    <div class="nav-links" id="navLinks"></div>
+    <div class="logo" onclick="showPage('home')">
+      <img src="Images/logo.png" alt="University of Ruhuna logo"> RUOTS
+    </div>
+    <div class="nav-links">
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('login')">Sign in</a>
+      <a onclick="showPage('register')">Sign up</a>
+    </div>
   </div>
 
-  <!-- 1. INTERFACE (HOME) PAGE -->
+  <!-- 1. HOME PAGE -->
   <div class="page" id="home">
     <div class="hero">
       <img class="hero-logo" src="Images/logo.png" alt="University of Ruhuna logo">
@@ -25,7 +31,7 @@
     </div>
 
     <div class="info-row">
-      <div class="info-box"><h3>Search</h3><p>Type a subject or a tutor name and find who can help you</p></div>
+      <div class="info-box"><h3>Search</h3><p>Type a subject or a tutor name and find who can help you.</p></div>
       <div class="info-box"><h3>Contact</h3><p>Open the WhatsApp link or scan the QR code of the lecturer.</p></div>
       <div class="info-box"><h3>Rate</h3><p>Share your experience and help other students choose.</p></div>
     </div>
@@ -37,7 +43,7 @@
       <h2>Sign in</h2>
       <p class="small">Welcome back! Enter your details.</p>
       <label>Email</label>
-      <input type="email" id="loginEmail" placeholder="you@ruhuna.ac.lk">
+      <input type="email" id="loginEmail" placeholder="you@ruh.ac.lk">
       <label>Password</label>
       <input type="password" id="loginPassword" placeholder="Your password">
       <p class="error" id="loginError"></p>
@@ -46,17 +52,17 @@
     </div>
   </div>
 
-  <!-- 3. REGISTRATION PAGE -->
+  <!-- 3. SIGN UP PAGE -->
   <div class="page" id="register">
     <div class="form-card">
       <h2>Create your account</h2>
-      <p class="small">Join to our study Community.</p>
+      <p class="small">Join our study community.</p>
       <label>Full name</label>
       <input type="text" id="regName" placeholder="Your name">
       <label>Role</label>
-      <select id="role">
-        <option>Lecture</option>
+      <select id="regRole">
         <option>Student</option>
+        <option>Lecturer</option>
       </select>
       <label>Registration number</label>
       <input type="text" id="regNumber" placeholder="e.g. SC/2025/12345">
@@ -71,7 +77,6 @@
       <p class="small center">Already registered? <a onclick="showPage('login')">Sign in</a></p>
     </div>
   </div>
-
 
   <div class="footer">RUOTS - Presented by University of Ruhuna CS students</div>
 
