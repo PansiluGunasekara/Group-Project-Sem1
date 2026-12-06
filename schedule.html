@@ -50,7 +50,7 @@
                 Contact Us
             </a>
 
-            <a href="signin.html">
+            <a href="index.html">
                 <i class="fa-solid fa-right-from-bracket"></i>
                 Log Out
             </a>
@@ -244,68 +244,68 @@
                             <tbody>
 
                                 <tr>
+                                    <td class="muted">30</td>
+                                    <td class="muted">31</td>
                                     <td>1</td>
-                                    <td>2</td>
-                                    <td>3</td>
-                                    <td>4</td>
-                                    <td>5</td>
-                                    <td>6</td>
-                                    <td>7</td>
-                                </tr>
-
-                                <tr>
-                                    <td>8</td>
-                                    <td>9</td>
-                                    <td>10</td>
                                     <td>
-                                        <span class="selected">11</span>
-                                        <span class="event math">
-                                            ● Differential Equation
-                                        </span>
-                                    </td>
-                                    <td>12</td>
-                                    <td>13</td>
-                                    <td>14</td>
-                                </tr>
-
-                                <tr>
-                                    <td>15</td>
-                                    <td>16</td>
-                                    <td>17</td>
-                                    <td>
-                                        18
+                                        2
                                         <span class="event cs">
                                             ● Computer System
                                         </span>
                                     </td>
-                                    <td>19</td>
-                                    <td>20</td>
-                                    <td>21</td>
+                                    <td>3</td>
+                                    <td>4</td>
+                                    <td>5</td>
                                 </tr>
 
                                 <tr>
+                                    <td>6</td>
+                                    <td>
+                                        <span class="selected">7</span>
+                                        <span class="event math">
+                                            ● Differential Equation
+                                        </span>
+                                    </td>
+                                    <td>8</td>
+                                    <td>9</td>
+                                    <td>10</td>
+                                    <td>11</td>
+                                    <td>12</td>
+                                </tr>
+
+                                <tr>
+                                    <td>13</td>
+                                    <td>14</td>
+                                    <td>15</td>
+                                    <td>16</td>
+                                    <td>17</td>
+                                    <td>18</td>
+                                    <td>19</td>
+                                </tr>
+
+                                <tr>
+                                    <td>20</td>
+                                    <td>21</td>
                                     <td>22</td>
                                     <td>23</td>
                                     <td>24</td>
-                                    <td>25</td>
-                                    <td>26</td>
                                     <td>
-                                        27
+                                        25
                                         <span class="event st">
                                             ● Statistics
                                         </span>
                                     </td>
-                                    <td>28</td>
+                                    <td>26</td>
                                 </tr>
 
                                 <tr>
+                                    <td>27</td>
+                                    <td>28</td>
                                     <td>29</td>
                                     <td>30</td>
                                     <td class="muted">1</td>
                                     <td class="muted">2</td>
                                     <td class="muted">3</td>
-                                    <td class="muted">4</td>
-                                    <td class="muted">5</td>
                                 </tr>
 
                             </tbody>
@@ -368,7 +368,7 @@
 
                             <span>NOV</span>
 
-                            <h2>27</h2>
+                            <h2>25</h2>
 
                             <span>Fri</span>
 
@@ -463,9 +463,9 @@
                                         Choose Tutor
                                     </option>
 
-                                    <option>Dr. Nimesha Gamage</option>
-                                    <option>Mr. Kasundi Silva</option>
-                                    <option>Ms. Amaya Fernando</option>
+                                    <option value="senior-lecture">Dr. Nimesha Gamage</option>
+                                    <option value="lecturer1">Mr. Kasundi Silva</option>
+                                    <option value="lecturer2">Ms. Amaya Fernando</option>
 
                                 </select>
 
@@ -516,11 +516,11 @@
                         </div>
 
 
-                        <button type="submit" class="find-slots">
+                        <button type="submit" class="find-slots" onclick="book(event)">
 
                             <i class="fa-solid fa-paper-plane"></i>
 
-                            Find Available Slots
+                            Click to book a session
 
                             <i class="fa-solid fa-arrow-right"></i>
 
@@ -537,7 +537,21 @@
     
     </main>
 
+    <script>
+        function book(event){
+            event.preventDefault();
+            let tutor = document.getElementById("tutor").value;
+            if((tutor=="senior-lecture")||(tutor=="lecture1")){
+                alert("Sorry! This lecture is not available for that day.")
+            }
+            else{
+                alert("You sucessfully Booked a Session.");
+            } 
+        }
+    </script>
+
     <script src="common.js"></script>
     <script src="schedule.js"></script>
 </body>
 </html>
+
