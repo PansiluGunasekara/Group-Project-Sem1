@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUOTS - Find Tutors</title>
+    <link rel ="stylesheet" href="search.css">
+
+    
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <img src ="Images/logo.png" class ="logo-img">
+            <h2>RUOTS</h2>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <section class="page-heading">
+            <h1>Find Your Tutor</h1>
+            <p>Connect with experienced tutors and improve your knowledge.</p>
+        </section>
+
+
+        <!-- SEARCH BAR -->
+
+        <section class="search-section">
+
+            <h3>Search for Tutors</h3>
+
+            <div class="search-row">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="search-box"
+                    placeholder="Search tutors, subjects..."
+                >
+
+                <button class="search-btn" onclick="searchTutors()">Search</button>
+
+            </div>
+
+        </section>
+
+
+        <!-- TUTOR LIST -->
+
+        <section>
+
+            <h2 class="Tutors">Available Tutors</h2>
+
+            <div class="tutor-grid" id="tutorList">   
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>RUOTS - Ruhuna Online Tutoring System</p>
+        <p>University of Ruhuna | Learn . Grow . Excel</p>
+    </footer>
+    
+<script src="tutors.js">
+
+</script>
+</body>
+</html>
