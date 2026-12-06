@@ -22,12 +22,13 @@ function registerUser() {
   var name = document.getElementById("regName").value.trim();
   var role = document.getElementById("regRole").value;
   var number = document.getElementById("regNumber").value.trim();
+  var specialty = document.getElementById("specialties").value.trim();
   var email = document.getElementById("regEmail").value.trim().toLowerCase();
   var password = document.getElementById("regPassword").value;
   var confirm = document.getElementById("regConfirm").value;
   var error = document.getElementById("regError");
 
-  if (name === "" || number === "" || email === "" || password === "") {
+  if (name === "" || number === "" || specialty==="" || email === "" || password === "") {
     error.innerText = "Please fill in all the fields.";
     return;
   }
@@ -54,12 +55,13 @@ function registerUser() {
     }
   }
 
-  users.push({ name: name, role: role, number: number, email: email, password: password, about: "" });
+  users.push({ name: name, role: role, number: number, email: email, specialty:specialty, password: password, about: "" });
   localStorage.setItem("users", JSON.stringify(users));
 
   // clear the form
   document.getElementById("regName").value = "";
   document.getElementById("regNumber").value = "";
+  document.getElementById("specialties").value = "";
   document.getElementById("regEmail").value = "";
   document.getElementById("regPassword").value = "";
   document.getElementById("regConfirm").value = "";
