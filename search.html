@@ -1,86 +1,216 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RUOTS - Find Tutors</title>
-    <link rel ="stylesheet" href="search.css">
 
-    
+    <title>RUOTS - Find Tutors</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="search.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Allura" rel="stylesheet">
+
 </head>
 
 <body>
 
-    <!-- NAVIGATION BAR -->
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar">
 
-    <header class="navbar">
+        <!-- UNIVERSITY LOGO -->
+        <div class="web_logo">
 
-        <div class="logo">
-            <img src ="Images/logo.png" class ="logo-img">
-            <h2>RUOTS</h2>
+            <img src="Images/ruhuna_image.png" id="logo_img" alt="University of Ruhuna">
+
+            <h2>University of Ruhuna</h2>
+            <p>RUOTS</p>
+
+            <hr id="hr1">
+
         </div>
 
-    </header>
+
+        <!-- NAVIGATION -->
+        <nav class="nav">
+
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="schedule.html">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Schedule</span>
+            </a>
+
+            <a href="search.html" class="active">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Find Tutors</span>
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </a>
+
+            <a href="contact.html">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Contact</span>
+            </a>
+
+            <a href="login.html">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+
+        <!-- SIDEBAR FOOTER -->
+        <div class="footer">
+
+            <div class="lotus-decoration">
+                <img src="Images/lotus.png" alt="Lotus decoration">
+            </div>
+
+            <span>Learn . Grow . Excel</span>
+
+            <small>University of Ruhuna</small>
+
+        </div>
+
+
+        <!-- CAMPUS IMAGE -->
+        <div class="dec_img">
+            <img src="Images/campus.png" alt="University campus">
+        </div>
+
+    </aside>
+
 
 
     <!-- MAIN CONTENT -->
+    <main>
 
-    <main class="container">
+        <!-- TOP HEADER -->
+        <header class="top-header">
 
-        <section class="page-heading">
-            <h1>Find Your Tutor</h1>
-            <p>Connect with experienced tutors and improve your knowledge.</p>
-        </section>
-
-
-        <!-- SEARCH BAR -->
-
-        <section class="search-section">
-
-            <h3>Search for Tutors</h3>
-
-            <div class="search-row">
-
-                <input
-                    type="text"
-                    id="searchInput"
-                    class="search-box"
-                    placeholder="Search tutors, subjects..."
-                >
-
-                <button class="search-btn" onclick="searchTutors()">Search</button>
-
+            <div>
+                <h1>Find Your Tutor</h1>
+                <p>Discover the right tutor for your academic journey.</p>
             </div>
 
-        </section>
-
-
-        <!-- TUTOR LIST -->
-
-        <section>
-
-            <h2 class="Tutors">Available Tutors</h2>
-
-            <div class="tutor-grid" id="tutorList">   
-
+            <div class="header-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
             </div>
 
+        </header>
 
-        </section>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="container">
+
+            <!-- PAGE HEADING -->
+            <section class="page-heading">
+
+                <h2>Find the Perfect Tutor</h2>
+
+                <p>
+                    Search for registered tutors by name, university or subject.
+                </p>
+
+            </section>
+
+
+
+            <!-- SEARCH SECTION -->
+            <section class="search-section">
+
+                <div class="search-title">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <h3>Search Tutors</h3>
+                </div>
+
+
+                <div class="search-row">
+
+                    <div class="search-input-box">
+
+                        <i class="fa-solid fa-search"></i>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Enter tutor name, university or subject..."
+                        >
+
+                    </div>
+
+
+                    <button class="search-btn" onclick="searchTutors()">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Search
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- TUTOR LIST SECTION -->
+            <section class="tutor-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Available Tutors</h2>
+                        <p>Explore tutors and their teaching subjects.</p>
+                    </div>
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
+
+
+                <!-- JavaScript displays tutor cards here -->
+                <div class="tutor-grid" id="tutorList">
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+
+        <!-- MAIN FOOTER -->
+        <footer class="main-footer">
+
+            <p>
+                © 2026 RUOTS - University of Ruhuna.
+                All Rights Reserved.
+            </p>
+
+        </footer>
 
     </main>
 
 
-    <!-- FOOTER -->
 
-    <footer>
-        <p>RUOTS - Ruhuna Online Tutoring System</p>
-        <p>University of Ruhuna | Learn . Grow . Excel</p>
-    </footer>
-    
-<script src="tutors.js">
+    <!-- JAVASCRIPT - KEEP YOUR EXISTING FILE -->
+    <script src="tutors.js"></script>
 
-</script>
 </body>
 </html>

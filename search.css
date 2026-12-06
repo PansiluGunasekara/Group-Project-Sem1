@@ -1,313 +1,768 @@
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;   
-        }
+/* GENERAL SETTINGS */
 
-        body {
-            font-family: Arial;
-            background-color: white;
-            color:#102b59;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        /* TOP NAVIGATION Bar */
+html {
+    scrollbar-width: none;
+}
 
-        .navbar {
-            background-color: #102b59;
-            color: white;
-            padding: 60px;
-            display: flex;
-            justify-content: space-between;
-            align-items:center;
-            
-        }
+html::-webkit-scrollbar {
+    display: none;
+}
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .logo-img {
-            width: 55px;
-            height: 55px;
-            object-fit: contain;
-            border-radius: 50%;
-        }
-
-        .logo h2 {
-            font-size: 35px;
-            letter-spacing: 4px;
-        }
-
-       
-
-        /* MAIN CONTENT */
-
-        .container {
-            width: 90%;
-            max-width: 1250px;
-            margin: 30px auto;
-        }
-
-        .page-heading {
-            margin-bottom: 25px;
-        }
-
-        .page-heading h1 {
-            color: #102b59;
-            font-size: 30px;
-            margin-bottom: 8px;
-        }
-
-        .page-heading p {
-            color: #64748b;
-            font-size: 15px;
-        }
-
-        /* SEARCH SECTION */
-
-        .search-section {
-            background-color: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(16, 43, 89, 0.07);
-            margin-bottom: 30px;
-        }
-
-        .search-section h3 {
-            margin-bottom: 15px;
-            color: #102b59;
-        }
-
-        .search-row {
-            display: flex;
-            gap: 12px;
-        }
-
-        .search-box {
-            flex: 1;
-            padding: 14px 18px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 15px;
-            outline: none;
-        }
-
-        .search-box:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-        }
-
-        .search-btn {
-            background-color: #2563eb;
-            color: white;
-            border: none;
-            padding: 14px 30px;
-            border-radius: 8px;
-            font-size: 15px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .search-btn:hover {
-            background-color: #1d4ed8;
-        }
-
-        .Tutors{
-            margin-bottom:10px;
-            
-        }
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f8fd;
+    color: #102b59;
+    overflow-x: hidden;
+}
 
 
-        /* TUTOR CARDS */
+/* =================================
+   LEFT SIDEBAR
+================================= */
 
-        .tutor-grid {
-            display: grid;
-            grid-template-columns:  1fr 1fr;
-            gap: 22px;
-        }
+#sidebar {
+    width: 17%;
+    height: 100vh;
 
-        .tutor-card {
-            background-color: #EAF2FB;
-            padding: 24px;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 3px 12px rgba(16, 43, 89, 0.06);
-            transition: 0.3s;
-        }
+    background: linear-gradient(180deg, #261567, #151E79);
 
-        .tutor-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 20px rgba(16, 43, 89, 0.12);
-        }
+    position: fixed;
+    top: 0;
+    left: 0;
 
-        .tutor-header {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 18px;
-        }
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 
-        .avatar {
-            width: 58px;
-            height: 58px;
-            background-color: #dbeafe;
-            color: #1d4ed8;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 21px;
-            font-weight: bold;
-        }
+    padding: 20px 8px;
 
-        .tutor-info h3 {
-            font-size: 19px;
-            color: #102b59;
-            margin-bottom: 5px;
-        }
+    overflow: hidden;
+    z-index: 1000;
+}
 
-        .tutor-info p {
-            color: #64748b;
-            font-size: 14px;
-        }
 
-        .rating {
-            color: #d69e00;
-            font-size: 14px;
-            margin-bottom: 15px;
-        }
+/* UNIVERSITY LOGO */
 
-        .no-rating {
-            color: #64748b;
-            font-size: 14px;
-            margin-bottom: 15px;
-        }
+.web_logo {
+    text-align: center;
+    align-items: center;
+    justify-content: center;
 
-        .subjects {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
+    display: flex;
+    min-height: 170px;
+    flex-direction: column;
+    flex-shrink: 0;
+}
 
-        .subject-tag {
-            background-color: #eff6ff;
-            color: #1d4ed8;
-            padding: 7px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
-        }
+#logo_img {
+    width: 70px;
+    height: 93px;
+    object-fit: contain;
+}
 
-        .card-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-        }
+.web_logo h2 {
+    padding-top: 10px;
+    color: white;
+    font-size: 19px;
+}
 
-        .profile-btn {
-            background-color: white;
-            color: #2563eb;
-            border: 1px solid #2563eb;
-            padding: 10px 15px;
-            border-radius: 7px;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: bold;
-        }
-        .profile-btn:hover {
-            background-color:#102b59; 
-            color:white;
-            transition: 0.3s;  
-        }
+.web_logo p {
+    padding-top: 5px;
+    font-size: 15px;
+    color: white;
+    letter-spacing: 2px;
+}
 
-        .whatsapp-btn {
-            background-color: #25D366;
-            color: white;
-            padding: 11px 16px;
-            border-radius: 7px;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
+#hr1 {
+    width: 85%;
+    margin-top: 20px;
 
-        .whatsapp-btn:hover {
-            background-color: #128C7E;
-        }
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
 
-        /* FOOTER */
 
-        footer {
-            margin-top: 60px;
-            background-color: #102b59;
-            color: white;
-            text-align: center;
-            padding: 22px;
-            font-size: 16px;
-        }
+/* NAVIGATION */
 
-        /* RESPONSIVE DESIGN */
+.nav {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
 
-        @media (max-width: 750px) {
+    gap: 8px;
+    margin-top: 20px;
+    width: 100%;
+}
 
-            .navbar {
-                padding: 15px 4%;
-                flex-wrap: wrap;
-                gap: 15px;
-            }
+.nav a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
 
-            .nav-links {
-                gap: 15px;
-            }
+    gap: 17px;
+    padding: 12px 15px;
 
-            .nav-links a {
-                font-size: 13px;
-            }
+    color: white;
+    width: 95%;
 
-            .tutor-grid {
-                grid-template-columns: 1fr;
-            }
+    text-decoration: none;
+    font-size: 15px;
 
-            .search-row {
-                flex-direction: column;
-            }
+    border-radius: 12px;
+    transition: 0.4s;
+}
 
-            .search-btn {
-                width: 100%;
-            }
+.nav a i {
+    width: 25px;
+    text-align: center;
+    font-size: 20px;
+}
 
-            .filter-row {
-                align-items: flex-start;
-                flex-direction: column;
-            }
+.nav a:hover,
+.nav a.active {
+    background: linear-gradient(100deg, #7839ec, #5120cc);
+    transform: translateX(3px);
+}
 
-            .container {
-                width: 90%;
-            }
-        }
 
-        @media (max-width: 420px) {
-            .logo h2 {
-                font-size: 20px;
-            }
+/* SIDEBAR FOOTER */
 
-            .nav-links {
-                width: 100%;
-                justify-content: space-between;
-            }
+.footer {
+    margin-top: auto;
+    padding-top: 15px;
+    padding-bottom: 15px;
 
-            .page-heading h1 {
-                font-size: 25px;
-            }
+    width: 100%;
+    text-align: center;
 
-            .card-footer {
-                flex-wrap: wrap;
-            }
-        }
+    position: relative;
+    z-index: 3;
 
-    
+    flex-shrink: 0;
+}
+
+.lotus-decoration img {
+    width: 90px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.footer span {
+    display: block;
+
+    font-size: 25px;
+    font-family: 'Allura', cursive;
+    color: white;
+}
+
+.footer small {
+    display: block;
+    padding-top: 5px;
+
+    color: white;
+    font-size: 11px;
+}
+
+
+/* CAMPUS IMAGE */
+
+.dec_img {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 150px;
+
+    z-index: 1;
+    overflow: hidden;
+}
+
+.dec_img img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    opacity: 0.55;
+}
+
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
+main {
+    margin-left: 17%;
+    width: 83%;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* TOP HEADER */
+
+.top-header {
+    background-color: #eaf2fb;
+
+    padding: 28px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid #dce6f3;
+}
+
+.top-header h1 {
+    font-size: 27px;
+    color: #102b59;
+}
+
+.top-header p {
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.header-icon {
+    width: 55px;
+    height: 55px;
+
+    border-radius: 15px;
+
+    background-color: #dceafe;
+    color: #5120cc;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 25px;
+}
+
+
+/* PAGE CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+
+    margin: 35px auto;
+    flex: 1;
+}
+
+
+/* PAGE HEADING */
+
+.page-heading {
+    margin-bottom: 30px;
+}
+
+.page-heading h2 {
+    font-size: 25px;
+    color: #102b59;
+}
+
+.page-heading p {
+    color: #64748b;
+    margin-top: 9px;
+    font-size: 14px;
+}
+
+
+/* =================================
+   SEARCH SECTION
+================================= */
+
+.search-section {
+    background-color: white;
+
+    padding: 25px;
+    border-radius: 15px;
+
+    box-shadow: 0 4px 15px rgba(16, 43, 89, 0.07);
+
+    margin-bottom: 40px;
+}
+
+.search-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.search-title i {
+    color: #5120cc;
+    font-size: 20px;
+}
+
+.search-title h3 {
+    font-size: 18px;
+    color: #102b59;
+}
+
+
+/* SEARCH INPUT ROW */
+
+.search-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-input-box {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background-color: #f5f8fd;
+
+    border: 1px solid #dce6f3;
+    border-radius: 10px;
+
+    padding: 0 15px;
+}
+
+.search-input-box i {
+    color: #64748b;
+}
+
+.search-input-box input {
+    width: 100%;
+    height: 48px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    font-size: 14px;
+    color: #102b59;
+}
+
+.search-input-box input::placeholder {
+    color: #94a3b8;
+}
+
+
+/* SEARCH BUTTON */
+
+.search-btn {
+    height: 48px;
+
+    padding: 0 25px;
+
+    background: linear-gradient(100deg, #7839ec, #5120cc);
+
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.search-btn i {
+    margin-right: 7px;
+}
+
+.search-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(81, 32, 204, 0.25);
+}
+
+
+/* =================================
+   TUTOR SECTION
+================================= */
+
+.tutor-section {
+    margin-bottom: 40px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 22px;
+    color: #102b59;
+}
+
+.section-heading p {
+    font-size: 14px;
+    color: #64748b;
+    margin-top: 7px;
+}
+
+.section-heading > i {
+    font-size: 28px;
+    color: #5120cc;
+}
+
+
+/* TUTOR GRID */
+
+.tutor-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+
+/* TUTOR CARD */
+
+.tutor-card {
+    background-color: white;
+
+    padding: 23px;
+
+    border-radius: 15px;
+
+    border: 1px solid #e2eaf5;
+
+    box-shadow: 0 4px 14px rgba(16, 43, 89, 0.06);
+
+    transition: 0.3s;
+}
+
+.tutor-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 20px rgba(16, 43, 89, 0.12);
+}
+
+
+/* TUTOR HEADER */
+
+.tutor-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 18px;
+}
+
+.avatar {
+    width: 55px;
+    height: 55px;
+
+    min-width: 55px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, #7839ec, #2563eb);
+
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.tutor-info h3 {
+    font-size: 17px;
+    color: #102b59;
+    margin-bottom: 6px;
+}
+
+.tutor-info p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* RATING */
+
+.no-rating {
+    font-size: 12px;
+    color: #94a3b8;
+
+    margin-bottom: 17px;
+}
+
+
+/* SUBJECT TAGS */
+
+.subjects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-bottom: 22px;
+}
+
+.subject-tag {
+    background-color: #eef2ff;
+
+    color: #5120cc;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* CARD FOOTER */
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    border-top: 1px solid #edf1f7;
+    padding-top: 17px;
+}
+
+.card-footer a {
+    text-decoration: none;
+
+    text-align: center;
+
+    padding: 10px 13px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.profile-btn {
+    background-color: #eef2ff;
+    color: #5120cc;
+}
+
+.profile-btn:hover {
+    background-color: #dce4ff;
+}
+
+.whatsapp-btn {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.whatsapp-btn:hover {
+    background-color: #bbf7d0;
+}
+
+
+/* =================================
+   MAIN FOOTER
+================================= */
+
+.main-footer {
+    text-align: center;
+
+    padding: 20px;
+
+    border-top: 1px solid #e2eaf5;
+
+    color: #94a3b8;
+    font-size: 12px;
+
+    margin-top: auto;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+
+/* TABLETS */
+
+@media (max-width: 1100px) {
+
+    #sidebar {
+        width: 19%;
+    }
+
+    main {
+        margin-left: 19%;
+        width: 81%;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+}
+
+
+/* SMALL TABLETS */
+
+@media (max-width: 800px) {
+
+    #sidebar {
+        width: 75px;
+        padding: 15px 5px;
+    }
+
+    .web_logo h2,
+    .web_logo p,
+    #hr1,
+    .footer {
+        display: none;
+    }
+
+    .web_logo {
+        min-height: 115px;
+    }
+
+    #logo_img {
+        width: 48px;
+        height: 70px;
+    }
+
+    .nav {
+        margin-top: 20px;
+    }
+
+    .nav a {
+        font-size: 0;
+        justify-content: center;
+        padding: 14px 5px;
+    }
+
+    .nav a i {
+        font-size: 20px;
+    }
+
+    main {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+    }
+
+    .top-header {
+        padding: 25px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .tutor-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* MOBILE PHONES */
+
+@media (max-width: 550px) {
+
+    .top-header {
+        padding: 20px;
+    }
+
+    .top-header h1 {
+        font-size: 21px;
+    }
+
+    .top-header p {
+        font-size: 12px;
+    }
+
+    .header-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 20px;
+    }
+
+    .container {
+        margin-top: 25px;
+    }
+
+    .page-heading h2 {
+        font-size: 21px;
+    }
+
+    .search-section {
+        padding: 18px;
+    }
+
+    .search-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-btn {
+        width: 100%;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .tutor-card {
+        padding: 18px;
+    }
+
+    .card-footer {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* VERY SMALL PHONES */
+
+@media (max-width: 380px) {
+
+    #sidebar {
+        width: 60px;
+    }
+
+    main {
+        margin-left: 60px;
+        width: calc(100% - 60px);
+    }
+
+    .top-header h1 {
+        font-size: 18px;
+    }
+
+    .header-icon {
+        display: none;
+    }
+
+    .card-footer a {
+        flex: 1;
+    }
+
+}
