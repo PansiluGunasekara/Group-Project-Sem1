@@ -1,27 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUOTS | Rate Your Tutor</title>
 
-    <title>RUOTS</title>
-
-    <link rel="stylesheet" href="ratting.css">
-
+    <link rel="stylesheet" href="rating.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
-
     <link href="https://fonts.googleapis.com/css?family=Allura" rel="stylesheet">
 </head>
-
 <body>
-
 
     <!-- ================= SIDEBAR ================= -->
     <aside id="sidebar">
 
         <div class="web_logo">
-            <img id="logo_img" src="ruhuna_image.png">
+            <img id="logo_img" src="Images/ruhuna_image.png" alt="University of Ruhuna logo">
 
             <h2>University of Ruhuna</h2>
             <p>RUOTS</p>
@@ -36,7 +30,7 @@
                 Dashboard
             </a>
 
-            <a href="RuotsSchedule.html">
+            <a href="schedule.html">
                 <i class="fa-solid fa-calendar-days"></i>
                 Schedule
             </a>
@@ -46,15 +40,9 @@
                 Find Tutors
             </a>
 
-            <a href="bookings.html">
-                <i class="fa-solid fa-bookmark"></i>
-                My Bookings
-            </a>
-
-            <a href="messages.html">
-                <i class="fa-solid fa-comment-dots"></i>
-                Messages
-                <span class="message-count">3</span>
+            <a href="rating.html" class="active">
+                <i class="fa-solid fa-star"></i>
+                Rate Tutor
             </a>
 
             <a href="profile.html">
@@ -62,17 +50,12 @@
                 Profile
             </a>
 
-            <a href="setting.html">
-                <i class="fa-solid fa-gear"></i>
-                Settings
-            </a>
-
         </nav>
 
         <div class="footer">
 
             <div class="lotus-decoration">
-                <img src="lotus.png" alt="Lotus">
+                <img src="Images/lotus.png" alt="Lotus">
             </div>
 
             <span>Learn . Grow . Excel</span>
@@ -82,163 +65,184 @@
         </div>
 
         <div class="dec_img">
-            <img src="campus.png" alt="University Campus">
+            <img src="Images/campus.png" alt="University Campus">
         </div>
 
     </aside>
 
-
-
+    <!-- ================= MAIN SECTION ================= -->
     <main class="container">
 
-        <form>
-        <!--tutor rate-->
-        <section class="tutor_rate">
-            <div class="ratting_container">
-                <div class="ratting_header">
-                    <h1 class="star_value">★ <span class="top_text"> Rate Your Tutor</span></h1>
-                    <p>Share your experence and help others!</p>
-                </div>
 
-                <hr>
+        <div class="page_layout">
 
-                <div class="course_name">
-                    <h3>🎓 Subject Name</h3>
+            <form onsubmit="return submitRating()">
+                <!--tutor rate-->
+                <section class="tutor_rate">
+                    <div class="ratting_container">
+                        <div class="ratting_header">
+                            <h1 class="star_value">★ <span class="top_text"> Rate Your Tutor</span></h1>
+                            <p>Share your experience and help others!</p>
+                        </div>
 
-                    <select class="course" id="course">
-                        <option value="">Select a Subject</option>
-                        <option value="Computer Science">Computer Science</option>
-                        <option value="Mathematics">Mathematics</option>
-                        <option value="Statistics">Statistics</option>
-                        <option value="English">English</option>
-                    </select>
-                </div>
+                        <hr>
+
+                        <div class="course_name">
+                            <h3>🎓 Subject Name</h3>
+
+                            <select class="course" id="course">
+                                <option value="">Select a Subject</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Statistics">Statistics</option>
+                                <option value="English">English</option>
+                            </select>
+                        </div>
 
 
-                <div class="tutor_name">
-                    <h3>Tutor Name</h3>
-                    <input type="text" class="tutor">
-                </div>
+                        <div class="tutor_name">
+                            <h3>Tutor Name</h3>
+                            <input type="text" class="tutor" id="tutor">
+                        </div>
 
-                <div class="ratting_stars">
-                    <h3>Overall Ratting</h3>
-                    <h1><span onclick="rate(1)" class="star_value" id="star1">★</span>
-                        <span onclick="rate(2)" class="star_value" id="star2">★</span>
-                        <span onclick="rate(3)" class="star_value" id="star3">★</span>
-                        <span onclick="rate(4)" class="star_value" id="star4">★</span>
-                        <span onclick="rate(5)" class="star_value" id="star5">★</span>
-                    </h1>
-                </div>
+                        <div class="ratting_stars">
+                            <h3>Overall Rating</h3>
+                            <h1><span onclick="rate(1)" class="star_value" id="star1">★</span>
+                                <span onclick="rate(2)" class="star_value" id="star2">★</span>
+                                <span onclick="rate(3)" class="star_value" id="star3">★</span>
+                                <span onclick="rate(4)" class="star_value" id="star4">★</span>
+                                <span onclick="rate(5)" class="star_value" id="star5">★</span>
+                            </h1>
+                        </div>
 
-                <div class="quality_communucation">
-                    <div class="ratting_items">
-                        <h3>🏆 Teaching Quality</h3>
-                        <select class="about_quality" id="quality">
-                            <option value="">Excellent</option>
-                            <option value="">Very Good</option>
-                            <option value="">Good</option>
-                            <option value="">Poor</option>
-                        </select>
+                        <div class="quality_communucation">
+                            <div class="ratting_items">
+                                <h3>🏆 Teaching Quality</h3>
+                                <select class="about_quality" id="quality">
+                                    <option value="Excellent">Excellent</option>
+                                    <option value="Very Good">Very Good</option>
+                                    <option value="Good">Good</option>
+                                    <option value="Poor">Poor</option>
+                                </select>
+                            </div>
+
+                            <div class="ratting_items">
+                                <h3>💬 Communication</h3>
+                                <select class="about_communication" id="communication">
+                                    <option value="Excellent">Excellent</option>
+                                    <option value="Very Good">Very Good</option>
+                                    <option value="Good">Good</option>
+                                    <option value="Poor">Poor</option>
+                                </select>
+                            </div>
+
+
+                        </div>
+
+                        <div class="feedback_box">
+                            <h3>✎ Write Your Feedback</h3>
+                            <textarea id="feedback" name="review-box" placeholder="Write your review here" class="review_box" rows="5"
+                                cols="100"></textarea>
+                        </div>
+
+
+                        <div class="anonymous_box">
+                            <input type="checkbox" class="checkbox" id="anonymous" checked>
+                            <label for="anonymous">Post this feedback anonymously</label>
+                        </div>
+
+
+
+                        <p class="error" id="ratingError"></p>
+                        <p class="success" id="ratingSuccess"></p>
+
+                        <div class="submit">
+                            <input type="submit" value="Submit Rating">
+                        </div>
+
+
                     </div>
 
-                    <div class="ratting_items">
-                        <h3>💬 Communucation</h3>
-                        <select class="about_communication">
-                            <option value="">Excellent</option>
-                            <option value="">Very Good</option>
-                            <option value="">Good</option>
-                            <option value="">Poor</option>
-                        </select>
+
+
+                </section>
+            </form>
+
+
+            <section class="contact_section" id="contact">
+                <div class="contact_header">
+                     <span>✉️</span>
+                    <div>
+                     <h1>Contact Us</h1>
+                    <p>We're here to help you!</p>
+                   </div>
+                </div>
+
+
+                <div class="contact_information">
+                    <div class="information_header">
+                        <h2>💬Get in Touch</h2>
+                    </div>
+                    <div class="information">
+
+
+                        <div class="info_item">
+                            <span>📧</span>
+                            <div>
+                                <h3>Email Us</h3>
+                                <p>ruots@ruh.ac.lk</p>
+                            </div>
+                        </div>
+
+
+                        <div class="info_item">
+                            <span>📞</span>
+                            <div>
+                                <h3>Call Us</h3>
+                                <p>+94 41 222 1111</p>
+                            </div>
+                        </div>
+
+
+                        <div class="info_item">
+                            <span>📍</span>
+                            <div>
+                                <h3>Visit Us</h3>
+                                <p>Faculty of Science,<br>University of Ruhuna</p>
+                            </div>
+                        </div>
+
+
+
+
                     </div>
 
-
-                </div>
-
-                <div class="feedback_box">
-                    <h3>✎ Write Your Feedback</h3>
-                    <textarea name="review-box" placeholder="Write your review here" class="review_box" rows="5"
-                        cols="100"></textarea>
                 </div>
 
 
-                <div class="anonymous_box">
-                    <input type="checkbox" class="checkbox" checked>
-                    <label for="anonymous">Post this feedback anonymously</label>
+                <div class="contact_footer">
+                    <p>Follow Us</p>
+
+
+                    <div class="social_links">
+                        <a href="#"><i class="fa-brands fa-facebook"></i> Facebook</a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i> YouTube</a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                    </div>
+
                 </div>
 
-
-
-                <div class="submit">
-                    <input type="submit" value="Submit Rating">
-                </div>
-
-
-            </div>
+            </section>
 
 
 
-        </section>
-        </form>
+
+        </div>
+    
     </main>
 
-
-
-
-
-
-
-
-    <script>
-
-        function rate(value) {
-
-            if (value == 1) {
-                document.getElementById("star1").style.color = "yellow";
-                document.getElementById("star2").style.color = "#b8adad";
-                document.getElementById("star3").style.color = "#b8adad";
-                document.getElementById("star4").style.color = "#b8adad";
-                document.getElementById("star5").style.color = "#b8adad";
-            }
-
-            else if (value == 2) {
-                document.getElementById("star1").style.color = "yellow";
-                document.getElementById("star2").style.color = "yellow";
-                document.getElementById("star3").style.color = "#b8adad";
-                document.getElementById("star4").style.color = "#b8adad";
-                document.getElementById("star5").style.color = "#b8adad";
-            }
-
-            else if (value == 3) {
-                document.getElementById("star1").style.color = "yellow";
-                document.getElementById("star2").style.color = "yellow";
-                document.getElementById("star3").style.color = "yellow";
-                document.getElementById("star4").style.color = "#b8adad";
-                document.getElementById("star5").style.color = "#b8adad";
-            }
-
-            else if (value == 4) {
-                document.getElementById("star1").style.color = "yellow";
-                document.getElementById("star2").style.color = "yellow";
-                document.getElementById("star3").style.color = "yellow";
-                document.getElementById("star4").style.color = "yellow";
-                document.getElementById("star5").style.color = "#b8adad";
-            }
-
-            else {
-                document.getElementById("star1").style.color = "yellow";
-                document.getElementById("star2").style.color = "yellow";
-                document.getElementById("star3").style.color = "yellow";
-                document.getElementById("star4").style.color = "yellow";
-                document.getElementById("star5").style.color = "yellow";
-            }
-
-        }
-
-
-    </script>
+    <script src="common.js"></script>
+    <script src="rating.js"></script>
 </body>
-
-
-
-
 </html>

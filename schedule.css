@@ -234,6 +234,7 @@ main {
 }
 
 .profile_name {
+    text-decoration: none;
     font-size: 14px;
     color: #261567;
     font-weight: 600;
@@ -848,7 +849,7 @@ main {
     background:
         linear-gradient(100deg, rgba(48,17,155,0.96),
         rgba(18,73,201,0.85)),
-        url("Images/campus.jpg") center/cover;
+        url("Images/campus.png") center/cover;
     overflow: hidden;
 }
 
@@ -884,6 +885,15 @@ main {
     margin-left: 5px;
 }
 
+
+/* ========================================= Small shared messages ========================================= */
+
+.error {
+    color: #d10000;
+    font-size: 13px;
+    margin-top: 10px;
+    min-height: 18px;
+}
 
 /* Media for schedule page */
 
@@ -943,7 +953,6 @@ main {
     .web_logo h2,
     .web_logo p,
     #hr1,
-    .nav a:not(:has(i)),
     .footer,
     .nav a {
         font-size: 0;

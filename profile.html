@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUOTS - Profile</title>
+
+    <link rel="stylesheet" href="schedule.css">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Allura" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside id="sidebar">
+
+        <div class="web_logo">
+            <img id="logo_img" src="Images/ruhuna_image.png" alt="University of Ruhuna logo">
+
+            <h2>University of Ruhuna</h2>
+            <p>RUOTS</p>
+
+            <hr id="hr1">
+        </div>
+
+        <nav class="nav">
+
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="schedule.html">
+                <i class="fa-solid fa-calendar-days"></i>
+                Schedule
+            </a>
+
+            <a href="tutors.html">
+                <i class="fa-solid fa-users"></i>
+                Find Tutors
+            </a>
+
+            <a href="rating.html">
+                <i class="fa-solid fa-star"></i>
+                Rate Tutor
+            </a>
+
+            <a href="profile.html" class="active">
+                <i class="fa-solid fa-user"></i>
+                Profile
+            </a>
+
+        </nav>
+
+        <div class="footer">
+
+            <div class="lotus-decoration">
+                <img src="Images/lotus.png" alt="Lotus">
+            </div>
+
+            <span>Learn . Grow . Excel</span>
+
+            <small>University of Ruhuna</small>
+
+        </div>
+
+        <div class="dec_img">
+            <img src="Images/campus.png" alt="University Campus">
+        </div>
+
+    </aside>
+
+    <!-- ================= MAIN SECTION ================= -->
+    <main>
+        <section class="welcome_section">
+            <img src="Images/Modern_University_Building_Banner.png" alt="University Building">
+        </section>
+
+        <section class="profile-card">
+
+            <!-- Profile summary -->
+            <div class="profile-top">
+                <div class="avatar" id="avatar"></div>
+                <div>
+                    <h1 id="showName"></h1>
+                    <p id="showRole"></p>
+                    <p id="showEmail"></p>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- Edit profile -->
+            <h2>Edit Profile</h2>
+
+            <label for="editName">Full name</label>
+            <input type="text" id="editName">
+
+            <label for="editRole">Role</label>
+            <select id="editRole">
+                <option>Student</option>
+                <option>Lecturer</option>
+            </select>
+            
+            <label for="editSpeciality">Specialties (lecturers)</label>
+            <input type="text" id="editSpeciality">
+
+            <label for="editNumber">Registration number</label>
+            <input type="text" id="editNumber">
+
+            <label for="editEmail">Email (cannot be changed)</label>
+            <input type="email" id="editEmail" readonly>
+
+            <label for="editAbout">About me</label>
+            <textarea id="editAbout" rows="4" maxlength="300" placeholder="Tell others about yourself"></textarea>
+
+            <p class="error" id="errorMsg"></p>
+            <p class="success" id="successMsg"></p>
+
+            <button class="save-btn" onclick="saveProfile()">Save changes</button>
+            <button class="logout-btn" onclick="logout()">Log out</button>
+
+        </section>
+    
+    </main>
+
+    <script src="profile.js"></script>
+</body>
+</html>
