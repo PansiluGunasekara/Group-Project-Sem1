@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RUOTS - Find Tutors</title>
+
+    <link rel="stylesheet" href="search.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css?family=Allura" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar">
+
+        <div class="web_logo">
+
+            <img src="Images/ruhuna_image.png" id="logo_img"
+                alt="University of Ruhuna">
+
+            <h2>University of Ruhuna</h2>
+
+            <p>RUOTS</p>
+
+            <hr id="hr1">
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+        <nav class="nav">
+
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="schedule.html">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Schedule</span>
+            </a>
+
+            <a href="tutors.html" class="active">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Find Tutors</span>
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </a>
+
+            <a href="contact.html">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Contact</span>
+            </a>
+
+            <a href="login.html">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+
+        <!-- SIDEBAR FOOTER -->
+        <div class="footer">
+
+            <div class="lotus-decoration">
+                <img src="Images/lotus.png" alt="Lotus">
+            </div>
+
+            <span>Learn . Grow . Excel</span>
+
+            <small>University of Ruhuna</small>
+
+        </div>
+
+
+        <!-- CAMPUS IMAGE -->
+        <div class="dec_img">
+
+            <img src="Images/campus.png" alt="Campus">
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
+            <div>
+
+                <h1>Find Your Tutor</h1>
+
+                <p>Discover the right tutor for your academic journey.</p>
+
+            </div>
+
+            <div class="header-icon">
+
+                <i class="fa-solid fa-graduation-cap"></i>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- PAGE CONTENT -->
+        <div class="container">
+
+            <section class="page-heading">
+
+                <h2>Find the Perfect Tutor</h2>
+
+                <p>
+                    Search for registered lecturers by name or subject.
+                </p>
+
+            </section>
+
+
+
+            <!-- SEARCH SECTION -->
+            <section class="search-section">
+
+                <div class="search-title">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <h3>Search Tutors</h3>
+
+                </div>
+
+
+                <div class="search-row">
+
+                    <div class="search-input-box">
+
+                        <i class="fa-solid fa-search"></i>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Enter lecturer name, email or subject..."
+                        >
+
+                    </div>
+
+
+                    <button class="search-btn" onclick="searchTutors()">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        Search
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- AVAILABLE TUTORS -->
+            <section class="tutor-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Available Tutors</h2>
+
+                        <p>Explore registered lecturers and their specialties.</p>
+
+                    </div>
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
+
+
+                <div class="tutor-grid" id="tutorList">
+
+                    <!-- LECTURER 1 -->
+                    <div class="tutor-card" data-email="nimal@ruh.ac.lk">
+                        <div class="tutor-header">
+                            <div class="avatar">NP</div>
+                            <div class="tutor-info">
+                                <h3>Nimal Perera</h3>
+                                <p>University of Ruhuna</p>
+                            </div>
+                        </div>
+                        <div class="no-rating">No ratings yet</div>
+                        <div class="subjects">
+                            <span class="subject-tag">DE</span>
+                            <span class="subject-tag">Probability</span>
+                        </div>
+                        <div class="card-footer">
+                            <a class="whatsapp-btn" href="mailto:nimal@ruh.ac.lk">Contact Lecturer</a>
+                        </div>
+                    </div>
+
+                    <!-- LECTURER 2 -->
+                    <div class="tutor-card" data-email="kamani@ruh.ac.lk">
+                        <div class="tutor-header">
+                            <div class="avatar">KS</div>
+                            <div class="tutor-info">
+                                <h3>Kamani Silva</h3>
+                                <p>University of Ruhuna</p>
+                            </div>
+                        </div>
+                        <div class="no-rating">No ratings yet</div>
+                        <div class="subjects">
+                            <span class="subject-tag">C</span>
+                            <span class="subject-tag">JavaScript</span>
+                        </div>
+                        <div class="card-footer">
+                            <a class="whatsapp-btn" href="mailto:kamani@ruh.ac.lk">Contact Lecturer</a>
+                        </div>
+                    </div>
+
+                    <!-- LECTURER 3 -->
+                    <div class="tutor-card" data-email="sunil@ruh.ac.lk">
+                        <div class="tutor-header">
+                            <div class="avatar">SF</div>
+                            <div class="tutor-info">
+                                <h3>Mr. Sunil Fernando</h3>
+                                <p>University of Ruhuna</p>
+                            </div>
+                        </div>
+                        <div class="no-rating">No ratings yet</div>
+                        <div class="subjects">
+                            <span class="subject-tag">HTML/CSS</span>
+                            <span class="subject-tag">Python</span>
+                        </div>
+                        <div class="card-footer">
+                            <a class="whatsapp-btn" href="mailto:sunil@ruh.ac.lk">Contact Lecturer</a>
+                        </div>
+                    </div>
+
+                    <!-- LECTURER 4 -->
+                    <div class="tutor-card" data-email="chamari@ruh.ac.lk">
+                        <div class="tutor-header">
+                            <div class="avatar">CW</div>
+                            <div class="tutor-info">
+                                <h3>Menul Wijesinghe</h3>
+                                <p>University of Ruhuna</p>
+                            </div>
+                        </div>
+                        <div class="no-rating">No ratings yet</div>
+                        <div class="subjects">
+                            <span class="subject-tag">Database Systems</span>
+                            <span class="subject-tag">SQL</span>
+                        </div>
+                        <div class="card-footer">
+                            <a class="whatsapp-btn" href="mailto:chamari@ruh.ac.lk">Contact Lecturer</a>
+                        </div>
+                    </div>
+
+                    <!-- LECTURER 5 -->
+                    <div class="tutor-card" data-email="ruwan@ruh.ac.lk">
+                        <div class="tutor-header">
+                            <div class="avatar">RJ</div>
+                            <div class="tutor-info">
+                                <h3>Ruwan Jayasuriya</h3>
+                                <p>University of Ruhuna</p>
+                            </div>
+                        </div>
+                        <div class="no-rating">No ratings yet</div>
+                        <div class="subjects">
+                            <span class="subject-tag">Python</span>
+                            <span class="subject-tag">Algorithms</span>
+                        </div>
+                        <div class="card-footer">
+                            <a class="whatsapp-btn" href="mailto:ruwan@ruh.ac.lk">Contact Lecturer</a>
+                        </div>
+                    </div>
+
+                    <!-- LECTURER 6 -->
+                    <div class="tutor-card" data-email="dilani@ruh.ac.lk">
+                        <div class="tutor-header">
+                            <div class="avatar">DG</div>
+                            <div class="tutor-info">
+                                <h3>Pansilu Gunasekara</h3>
+                                <p>University of Ruhuna</p>
+                            </div>
+                        </div>
+                        <div class="no-rating">No ratings yet</div>
+                        <div class="subjects">
+                            <span class="subject-tag">Linear Algebra</span>
+                            <span class="subject-tag">Statistics</span>
+                        </div>
+                        <div class="card-footer">
+                            <a class="whatsapp-btn" href="mailto:dilani@ruh.ac.lk">Contact Lecturer</a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- shown when the search finds nobody -->
+                <p class="no-tutors" id="noResult" style="display:none;">No tutors found.</p>
+
+            </section>
+
+        </div>
+
+
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+
+            <p>
+                © 2026 RUOTS - University of Ruhuna. All Rights Reserved.
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="search.js"></script>
+
+</body>
+</html>
